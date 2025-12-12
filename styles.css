@@ -1,0 +1,344 @@
+ * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+            background-color: #f1f6ff;
+            color: #000000; /* text-gray-200 */
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 64rem; /* max-w-4xl */
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem; /* px-4 */
+            padding-right: 1rem; /* px-4 */
+            padding-top: 2rem; /* py-8 */
+            padding-bottom: 2rem; /* py-8 */
+        }
+
+        /* Header Styles */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-12 {
+            margin-bottom: 3rem;
+        }
+        
+        .text-5xl {
+            font-size: 3rem;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .header-title {
+            background-image: linear-gradient(to right, #88d1fc, #7a05e7); /* from-blue-400 to-purple-600 */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .text-lg {
+            font-size: 1.125rem;
+        }
+        
+        .text-gray-400 {
+            color: #9ca3af;
+        }
+
+        /* Message Box Animation */
+        .message-box {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(255, 255, 255, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            color: rgb(255, 255, 255);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .bg-green-500 {
+            background-color: #22c55e;
+        }
+
+        .bg-red-500 {
+            background-color: #ef4444;
+        }
+
+        /* Ticket Cards Section */
+        .ticket-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 640px) {
+            .ticket-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .ticket-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .card {
+            background: linear-gradient(145deg, #00193f, #3a4d6a);
+            padding: 1.5rem;
+            border-radius: 1rem; /* rounded-2xl */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid #374151; /* border-gray-700 */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .booked-card {
+            filter: grayscale(80%);
+            opacity: 0.6;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .font-light {
+            font-weight: 300;
+        }
+
+        .font-mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+        }
+        
+        .text-white {
+            color: white;
+        }
+        
+        .text-red-400 {
+            color: #f87171;
+        }
+        
+        .text-green-400 {
+            color: #4ade80;
+        }
+
+        /* Booking Form Section */
+        .mt-16 {
+            margin-top: 4rem;
+        }
+
+        .bg-section  {
+            background-color: #e4ebf6;
+            color: #161616;
+            border: none;
+            margin: 2rem 0;
+            padding: 2rem;
+        }
+        .bg-section:hover {
+            background-color: #ced5d7;
+             transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            border: none;
+        }
+
+        .p-8 {
+            padding: 2rem;
+        }
+
+        .rounded-2xl {
+            border-radius: 1rem;
+            border: 1px solid #374151; 
+        }
+        
+        .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(171, 164, 164, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .border {
+            border-width: 1px;
+        }
+        
+        .border-gray-700 {
+            border-color: #7a7e85;
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .space-y-4 > *:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+
+        .block {
+            display: block;
+        }
+
+        .mb-1 {
+            margin-bottom: 0.25rem;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .p-3 {
+            padding: 0.75rem;
+        }
+
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+
+        .bg-gray-800 {
+            background-color: #9c9b9b;
+            border: none;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #a855f7; /* ring-2 ring-purple-500 */
+        }
+        
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background-image: linear-gradient(to right, #3b82f6, #8b5cf6); /* from-blue-500 to-purple-600 */
+            color: rgb(236, 230, 230);
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary:hover {
+            background-image: linear-gradient(to right, #2563eb, #7c3aed); /* hover:from-blue-600 hover:to-purple-700 */
+            transform: scale(1.05);box-shadow: 0 15px 25px -5px rgba(251, 249, 249, 0.2), 0 8px 10px -5px rgba(0, 0, 0, 0.1);
+     }
+
+        /* Navbar Styles */
+        .navbar {
+            background-color: #1a1f29;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #374151;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: #9ca3af;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: #2e3542;
+            color: #e5e7eb;
+        }
+        
+        .nav-link-btn {
+            background-image: linear-gradient(to right, #60a5fa, #a855f7);
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-link-btn:hover {
+            background-image: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+
+        .search-container {
+            flex-grow: 1;
+            max-width: 20rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 9999px; /* rounded-full */
+            color: #e5e7eb;
+        }

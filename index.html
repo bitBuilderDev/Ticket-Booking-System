@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Booking</title>
+    <!-- Tailwind CSS CDN -->
+    <link rel="stylesheet" href="styles.css">
+<script>
+  // Kick users back if not logged in
+  if (localStorage.getItem("loggedIn") !== "true") {
+    window.location.href = "login.html";
+  }
+</script>
+
+</head>
+<body class="text-gray-200">
+    <!-- Main App Content -->
+    <div id="app-content" class="hidden">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="flex items-center gap-4">
+                <h1 class="text-lg font-bold header-title">Ticket System</h1>
+                <div class="navbar-links">
+                    <a href="#booking-section" class="nav-link nav-link-btn">Book Tickets</a>
+                    <a href="#cancellation-section" class="nav-link nav-link-btn">Cancel Tickets</a>
+                    <a href="#reschedule-section" class="nav-link nav-link-btn">Reschedule</a>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-bar" class="search-input" placeholder="Search events...">
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="user-display" class="text-sm text-gray-400">Loading user...</span>
+                <button id="auth-button" class="nav-link nav-link-btn">Sign In</button>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <header class="text-center mb-12">
+                <h1 class="text-5xl font-bold mb-2 header-title">Event Ticket Booking</h1>
+                <p class="text-lg text-gray-400">Secure your spot for the next big event!</p>
+            </header>
+
+            <!-- Message Box -->
+            <div id="message-container" class="message-box"></div>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="mb-12">
+                <h2 class="text-3xl font-semibold mb-6 text-center header-title">Ticket Analytics</h2>
+                <div class="chart-container shadow-xl">
+                    <canvas id="ticketChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Ticket Listing Section -->
+            <section id="ticket-list" class="ticket-grid">
+                <!-- Ticket cards will be dynamically inserted here -->
+            </section>
+
+            <!-- Forms Section -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Booking Form Section -->
+                <section id="booking-section" class="bg-section p-8 rounded-2xl shadow-xl border border-gray-700">
+                    <h2 class="text-3xl font-semibold mb-6 text-center">Book a Ticket</h2>
+                    <form id="booking-form" class="space-y-4">
+                        <div>
+                            <label for="ticketId" class="block text-sm font-medium text-gray-300 mb-1">Enter Ticket ID</label>
+                            <input type="number" id="ticketId" name="ticketId" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 form-input transition-all" placeholder="e.g., 1001" required>
+                        </div>
+                        <button type="submit" class="w-full btn-primary transform">
+                            Confirm Booking
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Cancellation Form Section -->
+                <section id="cancellation-section" class="bg-section p-8 rounded-2xl shadow-xl border border-gray-700">
+                    <h2 class="text-3xl font-semibold mb-6 text-center">Cancel a Ticket</h2>
+                    <form id="cancellation-form" class="space-y-4">
+                        <div>
+                            <label for="cancelTicketId" class="block text-sm font-medium text-gray-300 mb-1">Enter Ticket ID</label>
+                            <input type="number" id="cancelTicketId" name="cancelTicketId" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 form-input transition-all" placeholder="e.g., 1001" required>
+                        </div>
+                        <button type="submit" class="w-full btn-secondary transform">
+                            Cancel Booking
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Reschedule Form Section -->
+                <section id="reschedule-section" class="bg-section p-8 rounded-2xl shadow-xl border border-gray-700">
+                    <h2 class="text-3xl font-semibold mb-6 text-center">Reschedule a Ticket</h2>
+                    <form id="reschedule-form" class="space-y-4">
+                        <div>
+                            <label for="originalTicketId" class="block text-sm font-medium text-gray-300 mb-1">Original Ticket ID</label>
+                            <input type="number" id="originalTicketId" name="originalTicketId" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 form-input transition-all" placeholder="e.g., 1001" required>
+                        </div>
+                        <div>
+                            <label for="newTicketId" class="block text-sm font-medium text-gray-300 mb-1">New Ticket ID</label>
+                            <input type="number" id="newTicketId" name="newTicketId" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 form-input transition-all" placeholder="e.g., 1002" required>
+                        </div>
+                        <button type="submit" class="w-full btn-primary transform">
+                            Reschedule Ticket
+                        </button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Auth Modal -->
+    <div id="auth-modal" class="overlay">
+        <div class="circle"></div>
+        <div class="circle"></div>
+        <div class="circle"></div>
+
+        <div class="auth-box">
+            <!-- Login Form -->
+            <div id="login-form-container" class="form-container active">
+                <h2>Login</h2>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    <button type="submit" class="btn-auth">Login</button>
+                </form>
+                <div class="links">
+                    <p>Don’t have an account? <a href="#" id="show-signup">Sign Up</a></p>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form-container" class="form-container">
+                <h2>Sign Up</h2>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <label for="new-username">Username</label>
+                        <input type="text" id="new-username" placeholder="Choose a username" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="new-password">Password</label>
+                        <input type="password" id="new-password" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn-auth">Sign Up</button>
+                </form>
+                <div class="links">
+                    <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+   <script src="ticket.js"></script>
+</body>
+</html>

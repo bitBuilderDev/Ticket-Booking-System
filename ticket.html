@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* CSS Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #e5e7eb; /* text-gray-200 */
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 64rem; /* max-w-4xl */
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem; /* px-4 */
+            padding-right: 1rem; /* px-4 */
+            padding-top: 2rem; /* py-8 */
+            padding-bottom: 2rem; /* py-8 */
+        }
+
+        /* Header Styles */
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-12 {
+            margin-bottom: 3rem;
+        }
+        
+        .text-5xl {
+            font-size: 3rem;
+        }
+        
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .mb-2 {
+            margin-bottom: 0.5rem;
+        }
+
+        .header-title {
+            background-image: linear-gradient(to right, #60a5fa, #a855f7); /* from-blue-400 to-purple-600 */
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .text-lg {
+            font-size: 1.125rem;
+        }
+        
+        .text-gray-400 {
+            color: #9ca3af;
+        }
+
+        /* Message Box Animation */
+        .message-box {
+            position: fixed;
+            top: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -20px);
+            }
+            to {
+                opacity: 1;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .bg-green-500 {
+            background-color: #22c55e;
+        }
+
+        .bg-red-500 {
+            background-color: #ef4444;
+        }
+
+        /* Ticket Cards Section */
+        .ticket-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+        
+        @media (min-width: 640px) {
+            .ticket-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .ticket-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .card {
+            background: linear-gradient(145deg, #161b22, #0d1117);
+            padding: 1.5rem;
+            border-radius: 1rem; /* rounded-2xl */
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            border: 1px solid #374151; /* border-gray-700 */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .booked-card {
+            filter: grayscale(80%);
+            opacity: 0.6;
+        }
+        
+        .flex {
+            display: flex;
+        }
+        
+        .items-center {
+            align-items: center;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+        
+        .justify-center {
+            justify-content: center;
+        }
+
+        .mb-4 {
+            margin-bottom: 1rem;
+        }
+
+        .text-sm {
+            font-size: 0.875rem;
+        }
+
+        .font-light {
+            font-weight: 300;
+        }
+
+        .font-mono {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        .text-xl {
+            font-size: 1.25rem;
+        }
+        
+        .font-semibold {
+            font-weight: 600;
+        }
+        
+        .text-white {
+            color: white;
+        }
+        
+        .text-red-400 {
+            color: #f87171;
+        }
+        
+        .text-green-400 {
+            color: #4ade80;
+        }
+
+        /* Forms Section */
+        .mt-16 {
+            margin-top: 4rem;
+        }
+        
+        .mt-8 {
+            margin-top: 2rem;
+        }
+
+        .bg-section {
+            background-color: #161b22;
+        }
+
+        .p-8 {
+            padding: 2rem;
+        }
+
+        .rounded-2xl {
+            border-radius: 1rem;
+        }
+        
+        .shadow-xl {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .border {
+            border-width: 1px;
+        }
+        
+        .border-gray-700 {
+            border-color: #374151;
+        }
+
+        .text-3xl {
+            font-size: 1.875rem;
+        }
+
+        .mb-6 {
+            margin-bottom: 1.5rem;
+        }
+
+        .space-y-4 > *:not(:last-child) {
+            margin-bottom: 1rem;
+        }
+
+        .block {
+            display: block;
+        }
+
+        .mb-1 {
+            margin-bottom: 0.25rem;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .p-3 {
+            padding: 0.75rem;
+        }
+
+        .rounded-lg {
+            border-radius: 0.5rem;
+        }
+
+        .bg-gray-800 {
+            background-color: #1f2937;
+        }
+
+        .form-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px #a855f7; /* ring-2 ring-purple-500 */
+        }
+        
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background-image: linear-gradient(to right, #3b82f6, #8b5cf6); /* from-blue-500 to-purple-600 */
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-primary:hover {
+            background-image: linear-gradient(to right, #2563eb, #7c3aed); /* hover:from-blue-600 hover:to-purple-700 */
+            transform: scale(1.05);
+        }
+        
+        .btn-secondary {
+            background-color: #ef4444; /* bg-red-500 */
+            color: white;
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 300ms;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #dc2626; /* hover:bg-red-600 */
+            transform: scale(1.05);
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background-color: #1a1f29;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #374151;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-link {
+            padding: 0.5rem 1rem;
+            color: #9ca3af;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: #2e3542;
+            color: #e5e7eb;
+        }
+        
+        .nav-link-btn {
+            background-image: linear-gradient(to right, #60a5fa, #a855f7);
+            color: white;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .nav-link-btn:hover {
+            background-image: linear-gradient(to right, #3b82f6, #8b5cf6);
+        }
+
+        .search-container {
+            flex-grow: 1;
+            max-width: 20rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.5rem 1rem;
+            background-color: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 9999px; /* rounded-full */
+            color: #e5e7eb;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+            padding: 2rem;
+            background-color: #161b22;
+            border-radius: 1rem;
+            border: 1px solid #374151;
+            margin-bottom: 2rem;
+        }
+
+        .chart-container canvas {
+            max-height: 100%;
+        }
+
+        /* New styles for login modal and hidden content */
+        .hidden {
+            display: none;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal-content {
+            background-color: #1a1f29;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            color: #9ca3af;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+    <div id="app-content">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="flex items-center gap-4">
+                <h1 class="text-lg font-bold header-title">Ticket System</h1>
+                <div class="navbar-links">
+                    <a href="#booking-section" class="nav-link nav-link-btn">Book Tickets</a>
+                    <a href="#cancellation-section" class="nav-link nav-link-btn">Cancel Tickets</a>
+                    <a href="#reschedule-section" class="nav-link nav-link-btn">Reschedule</a>
+                </div>
+            </div>
+            <div class="search-container">
+                <input type="text" id="search-bar" class="search-input" placeholder="Search events...">
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="user-display" class="text-sm text-gray-400">Loading user...</span>
+                <button id="auth-button" class="nav-link nav-link-btn">Sign In</button>
+            </div>
+        </nav>
+        
+        <div class="container">
+            <header class="text-center mb-12">
+                <h1 class="text-5xl font-bold mb-2 header-title">Event Ticket Booking</h1>
+                <p class="text-lg text-gray-400">Secure your spot for the next big event!</p>
+            </header>
+
+            <!-- Message Box -->
+            <div id="message-container" class="message-box"></div>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="mb-12">
+                <h2 class="text-3xl font-semibold mb-6 text-center header-title">Ticket Analytics</h2>
+                <div class="chart-container shadow-xl">
+                    <canvas id="ticketChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Ticket Listing Section -->
+            <section id="ticket-list" class="ticket-grid">
+                <!-- Ticket cards will be dynamically inserted here -->
+            </section>
+
+            <!-- Forms Section -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Booking Form Section -->
+                <section id="booking-section" class="bg-section p-8 rounded-2xl shadow-xl border border-gray-700">
+                    <h2 class="text-3xl font-semibold mb-6 text-center">Book a Ticket</h2>
+                    <form id="booking-form" class="space-y-4">
+                        <div>
+                            <label for="ticketId" class="block text-sm font-medium text-gray-300 mb-1">Enter Ticket ID</label>
+                            <input type="number" id="ticketId" name="ticketId" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 form-input transition-all" placeholder="e.g., 1001" required>
+                        </div>
+                        <button type="submit" class="w-full btn-primary transform">
+                            Confirm Booking
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Cancellation Form Section -->
+                <section id="cancellation-section" class="bg-section p-8 rounded-2xl shadow-xl border border-gray-700">
+                    <h2 class="text-3xl font-semibold mb-6 text-center">Cancel a Ticket</h2>
+                    <form id="cancellation-form" class="space-y-4">
+                        <div>
+                            <label for="cancelTicketId" class="block text-sm font-medium text-gray-300 mb-1">Enter Ticket ID</label>
+                            <input type="number" id="cancelTicketId" name="cancelTicketId" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 form-input transition-all" placeholder="e.g., 1001" required>
+                        </div>
+                        <button type="submit" class="w-full btn-secondary transform">
+                            Cancel Booking
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Reschedule Form Section -->
+                <section id="reschedule-section" class="bg-section p-8 rounded-2xl shadow-xl border border-gray-700">
+                    <h2 class="text-3xl font-semibold mb-6 text-center">Reschedule a Ticket</h2>
+                    <form id="reschedule-form" class="space-y-4">
+                        <div>
+                            <label for="originalTicketId" class="block text-sm font-medium text-gray-300 mb-1">Original Ticket ID</label>
+                            <input type="number" id="originalTicketId" name="originalTicketId" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 form-input transition-all" placeholder="e.g., 1001" required>
+                        </div>
+                        <div>
+                            <label for="newTicketId" class="block text-sm font-medium text-gray-300 mb-1">New Ticket ID</label>
+                            <input type="number" id="newTicketId" name="newTicketId" class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 form-input transition-all" placeholder="e.g., 1002" required>
+                        </div>
+                        <button type="submit" class="w-full btn-primary transform">
+                            Reschedule Ticket
+                        </button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login/Auth Modal -->
+    <div id="auth-modal" class="overlay hidden">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <h2 class="text-2xl font-semibold mb-6 text-center header-title">Sign In or Sign Up</h2>
+            <p class="text-sm text-gray-400 mb-4">Please sign in to manage tickets. Your account is automatically created on your first visit.</p>
+            <button id="signInButton" class="w-full btn-primary">Sign In Anonymously</button>
+        </div>
+    </div>
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signInWithCustomToken, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        setLogLevel('debug');
+
+        // --- GLOBAL VARIABLES & FIREBASE INITIALIZATION ---
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        let currentUser = null;
+        let chart;
+        const ticketCollectionPath = `artifacts/${appId}/public/data/tickets`;
+
+        // --- UI ELEMENTS ---
+        const authButton = document.getElementById('auth-button');
+        const userDisplay = document.getElementById('user-display');
+        const appContent = document.getElementById('app-content');
+        const authModal = document.getElementById('auth-modal');
+        const signInButton = document.getElementById('signInButton');
+        const closeModalButton = document.getElementById('close-modal');
+
+        // --- HELPER FUNCTIONS ---
+        function showMessage(message, type = 'success') {
+            const container = document.getElementById('message-container');
+            const messageBox = document.createElement('div');
+            
+            const typeClasses = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+
+            messageBox.className = `message-box ${typeClasses}`;
+            messageBox.textContent = message;
+
+            container.innerHTML = '';
+            container.appendChild(messageBox);
+
+            setTimeout(() => {
+                messageBox.remove();
+            }, 3000);
+        }
+
+        // Function to create initial tickets in Firestore if they don't exist
+        async function initializeTickets() {
+            const initialTicketsData = [
+                { id: 1001, event: "Tech Innovation Summit", isBooked: false, date: "2024-07-25" },
+                { id: 1002, event: "Future of AI Conference", isBooked: false, date: "2024-07-26" },
+                { id: 1003, event: "Global Music Festival", isBooked: false, date: "2024-07-27" },
+                { id: 1004, event: "Art & Culture Expo", isBooked: false, date: "2024-07-25" },
+                { id: 1005, event: "Gaming Tournament 2024", isBooked: false, date: "2024-07-28" },
+                { id: 1006, event: "Science & Space Exploration", isBooked: false, date: "2024-07-26" },
+                { id: 1007, event: "Photography Masterclass", isBooked: false, date: "2024-07-27" },
+                { id: 1008, event: "Web Dev Workshop", isBooked: false, date: "2024-07-28" },
+                { id: 1009, event: "Cooking & Culinary Arts", isBooked: false, date: "2024-07-25" },
+                { id: 1010, event: "E-commerce Unlocked", isBooked: false, date: "2024-07-26" }
+            ];
+
+            const ticketCollectionRef = collection(db, ticketCollectionPath);
+            try {
+                for (const ticket of initialTicketsData) {
+                    const ticketDocRef = doc(ticketCollectionRef, String(ticket.id));
+                    const ticketDoc = await getDoc(ticketDocRef);
+                    if (!ticketDoc.exists()) {
+                        await setDoc(ticketDocRef, ticket);
+                    }
+                }
+                console.log("Initial tickets checked/created in Firestore.");
+            } catch (e) {
+                console.error("Error initializing tickets:", e);
+                showMessage("Error initializing tickets. Check the console.", "error");
+            }
+        }
+
+        // Function to render the ticket list
+        function renderTickets(ticketsToRender) {
+            const container = document.getElementById('ticket-list');
+            container.innerHTML = ''; 
+            
+            ticketsToRender.forEach(ticket => {
+                const card = document.createElement('div');
+                card.className = `card ${ticket.isBooked ? 'booked-card' : ''}`;
+                card.innerHTML = `
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-sm font-light text-gray-400">Event Ticket</span>
+                        <span class="text-sm text-gray-400 font-mono">ID: ${ticket.id}</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2 text-white">${ticket.event}</h3>
+                    <p class="text-gray-400 text-sm">Status: <span class="${ticket.isBooked ? 'text-red-400' : 'text-green-400'}">${ticket.isBooked ? 'Booked' : 'Available'}</span></p>
+                `;
+                container.appendChild(card);
+            });
+            renderCharts(ticketsToRender);
+        }
+
+        // Function to render the charts
+        function renderCharts(tickets) {
+            const dataByDate = {};
+            
+            tickets.forEach(ticket => {
+                if (!dataByDate[ticket.date]) {
+                    dataByDate[ticket.date] = { booked: 0, available: 0 };
+                }
+                if (ticket.isBooked) {
+                    dataByDate[ticket.date].booked++;
+                } else {
+                    dataByDate[ticket.date].available++;
+                }
+            });
+
+            const labels = Object.keys(dataByDate).sort();
+            const bookedData = labels.map(date => dataByDate[date].booked);
+            const availableData = labels.map(date => dataByDate[date].available);
+            
+            const ctx = document.getElementById('ticketChart').getContext('2d');
+            
+            if (chart) {
+                chart.destroy();
+            }
+
+            chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Booked',
+                            data: bookedData,
+                            backgroundColor: '#a855f7',
+                            borderColor: '#a855f7',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'Available',
+                            data: availableData,
+                            backgroundColor: '#3b82f6',
+                            borderColor: '#3b82f6',
+                            borderWidth: 1
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: {
+                            stacked: true,
+                            title: {
+                                display: true,
+                                text: 'Date',
+                                color: '#9ca3af'
+                            },
+                            ticks: {
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        },
+                        y: {
+                            stacked: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Tickets',
+                                color: '#9ca3af'
+                            },
+                            ticks: {
+                                color: '#9ca3af'
+                            },
+                            grid: {
+                                color: 'rgba(55, 65, 81, 0.5)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#e5e7eb'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- AUTH & DATA LOGIC ---
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                currentUser = user;
+                userDisplay.textContent = `User: ${user.uid}`;
+                authButton.textContent = 'Sign Out';
+                authModal.classList.add('hidden');
+                appContent.classList.remove('hidden');
+
+                await initializeTickets(); // Ensure tickets exist for the first run
+
+                onSnapshot(collection(db, ticketCollectionPath), (snapshot) => {
+                    const tickets = [];
+                    snapshot.forEach(doc => {
+                        const data = doc.data();
+                        tickets.push({ ...data, id: parseInt(doc.id, 10) });
+                    });
+                    renderTickets(tickets);
+                }, (error) => {
+                    console.error("Error listening to tickets:", error);
+                    showMessage("Error fetching tickets. Check console.", "error");
+                });
+
+            } else {
+                currentUser = null;
+                userDisplay.textContent = `User: Not signed in`;
+                authButton.textContent = 'Sign In';
+                appContent.classList.add('hidden');
+                authModal.classList.remove('hidden');
+            }
+        });
+
+        // --- EVENT HANDLERS ---
+        signInButton.addEventListener('click', async () => {
+             if (initialAuthToken) {
+                 await signInWithCustomToken(auth, initialAuthToken);
+             } else {
+                 await signInAnonymously(auth);
+             }
+        });
+
+        authButton.addEventListener('click', () => {
+            if (auth.currentUser) {
+                auth.signOut();
+                showMessage("Signed out successfully!");
+            } else {
+                authModal.classList.remove('hidden');
+            }
+        });
+
+        closeModalButton.addEventListener('click', () => {
+            authModal.classList.add('hidden');
+        });
+
+        document.getElementById('booking-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const ticketId = parseInt(document.getElementById('ticketId').value, 10);
+            const ticketDocRef = doc(db, ticketCollectionPath, String(ticketId));
+            
+            try {
+                await runTransaction(db, async (transaction) => {
+                    const ticketDoc = await transaction.get(ticketDocRef);
+                    if (!ticketDoc.exists()) {
+                        throw "Ticket not found!";
+                    }
+                    if (ticketDoc.data().isBooked) {
+                        throw "Ticket is already booked!";
+                    }
+                    transaction.update(ticketDocRef, { isBooked: true });
+                });
+                showMessage("Ticket booked successfully!");
+            } catch (e) {
+                console.error("Error booking ticket:", e);
+                showMessage(e, 'error');
+            }
+        });
+
+        document.getElementById('cancellation-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const ticketId = parseInt(document.getElementById('cancelTicketId').value, 10);
+            const ticketDocRef = doc(db, ticketCollectionPath, String(ticketId));
+            
+            try {
+                await runTransaction(db, async (transaction) => {
+                    const ticketDoc = await transaction.get(ticketDocRef);
+                    if (!ticketDoc.exists()) {
+                        throw "Ticket not found!";
+                    }
+                    if (!ticketDoc.data().isBooked) {
+                        throw "Ticket is not booked!";
+                    }
+                    transaction.update(ticketDocRef, { isBooked: false });
+                });
+                showMessage("Ticket cancelled successfully!");
+            } catch (e) {
+                console.error("Error cancelling ticket:", e);
+                showMessage(e, 'error');
+            }
+        });
+
+        document.getElementById('reschedule-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const originalTicketId = parseInt(document.getElementById('originalTicketId').value, 10);
+            const newTicketId = parseInt(document.getElementById('newTicketId').value, 10);
+            
+            try {
+                await runTransaction(db, async (transaction) => {
+                    const originalTicketDocRef = doc(db, ticketCollectionPath, String(originalTicketId));
+                    const newTicketDocRef = doc(db, ticketCollectionPath, String(newTicketId));
+                    
+                    const originalTicketDoc = await transaction.get(originalTicketDocRef);
+                    const newTicketDoc = await transaction.get(newTicketDocRef);
+                    
+                    if (!originalTicketDoc.exists()) {
+                        throw "Original ticket not found!";
+                    }
+                    if (!newTicketDoc.exists()) {
+                        throw "New ticket not found!";
+                    }
+                    if (!originalTicketDoc.data().isBooked) {
+                        throw "Original ticket is not booked!";
+                    }
+                    if (newTicketDoc.data().isBooked) {
+                        throw "New ticket is already booked!";
+                    }
+                    
+                    transaction.update(originalTicketDocRef, { isBooked: false });
+                    transaction.update(newTicketDocRef, { isBooked: true });
+                });
+                showMessage(`Ticket ${originalTicketId} successfully rescheduled to ${newTicketId}!`);
+            } catch (e) {
+                console.error("Error rescheduling ticket:", e);
+                showMessage(e, 'error');
+            }
+        });
+
+        document.getElementById('search-bar').addEventListener('input', (e) => {
+            const searchQuery = e.target.value.toLowerCase();
+            const allTickets = [];
+            const snapshot = onSnapshot(collection(db, ticketCollectionPath), (querySnapshot) => {
+                querySnapshot.forEach(doc => {
+                    const data = doc.data();
+                    allTickets.push({ ...data, id: parseInt(doc.id, 10) });
+                });
+                const filteredTickets = allTickets.filter(ticket =>
+                    ticket.event.toLowerCase().includes(searchQuery)
+                );
+                renderTickets(filteredTickets);
+            });
+        });
+    </script>
+</body>
+</html>
